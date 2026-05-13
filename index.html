@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱叽里咕噜 - AI 智能助手</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>爱叽里咕噜</h1>
+        <div id="chat-box" class="chat-box">
+            {% for message in chat_history %}
+                <div class="message {{ 'user-message' if message.role == 'user' else 'ai-message' }}">
+                    <strong>{{ '你' if message.role == 'user' else '爱叽里咕噜' }}:</strong> {{ message.content }}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="input-area">
+            <div class="message-row">
+                <input type="text" id="message-input" placeholder="与爱叽里咕噜对话...">
+                <button id="send-button">发送</button>
+            </div>
+            <div class="button-row">
+                <button id="time-button">🕐 时间</button>
+                <button id="calc-button">🧮 计算器</button>
+                <button id="clear-button">🗑️ 清除</button>
+            </div>
+            <div class="calc-area" id="calc-area">
+                <input type="text" id="calc-input" placeholder="输入数学表达式，如: 2 + 3 * 4">
+                <button id="calc-submit">计算</button>
+                <div id="calc-result"></div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
